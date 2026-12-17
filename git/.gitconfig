@@ -2,7 +2,7 @@
 	name = Konstantin Mednikov
 	email = irondsd@gmail.com
 [core]
-	editor = unt -w
+	editor = micro
 [push]
 	autoSetupRemote = true
 [pull]

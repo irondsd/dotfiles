@@ -1,6 +1,8 @@
 # Dotfiles
 
-My macOS apps, shell config, and setup scripts. On a new Mac:
+My shell config and setup scripts for macOS and Debian.
+
+## macOS
 
 1. Install [Homebrew](https://brew.sh/) and follow its instructions to add `brew` to your shell's PATH.
 
@@ -46,3 +48,22 @@ bash install/macos/defaults.sh
 ```
 
 After importing my GPG key and setting up GitHub SSH access, run `bash pass/init.sh` to restore the password store. The other scripts in `install/macos/` set my machine name and keyboard remapping when needed.
+
+## Debian server
+
+On a fresh Debian 13 install, set up the shell and Git as your normal user.
+
+```sh
+sudo apt-get update
+sudo apt-get install -y git
+git clone https://github.com/irondsd/dotfiles.git ~/dev/dotfiles
+cd ~/dev/dotfiles
+bash install/bootstrap.sh --packages
+sudo chsh -s /bin/zsh "$USER"
+```
+
+The bootstrap links the Debian Zsh profile and the shared Starship config to this checkout. Both macOS and Debian use `git/.gitconfig`, with `micro` as the Git editor. Debian includes the shared file from `~/.config/git/config`, so settings in `~/.gitconfig` can override it.
+
+If Debian finds one usable local OpenPGP signing key for the Git email, it uses that key. Otherwise it disables automatic signing in its local profile. Register the public key on GitHub for signature verification. You can rerun the bootstrap after generating a signing key or run it without `--packages` to update configuration on an existing server.
+
+Install [fnm](https://github.com/Schniz/fnm) and [Bun](https://bun.sh/docs/installation) separately for JavaScript projects. The Debian Zsh profile picks up tools in `~/.local/bin` and initializes fnm when installed.

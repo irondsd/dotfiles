@@ -5,6 +5,10 @@
 cd "$(dirname "$0")/.." || exit 1
 DOTFILES=$(pwd -P)
 
+if [ "$(uname -s)" = Linux ]; then
+  exec bash "$DOTFILES/install/debian/bootstrap.sh" "$@"
+fi
+
 set -e
 
 echo ''

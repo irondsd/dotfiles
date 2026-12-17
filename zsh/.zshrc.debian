@@ -1,0 +1,56 @@
+typeset -U path PATH
+path=("$HOME/bin" "$HOME/.local/bin" $path)
+export PATH
+[[ -n $TTY ]] && export GPG_TTY="$TTY"
+
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=5000
+SAVEHIST=$HISTSIZE
+setopt appendhistory sharehistory hist_ignore_space hist_ignore_all_dups
+setopt hist_save_no_dups hist_ignore_dups hist_find_no_dups auto_cd
+
+autoload -Uz compinit
+compinit
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' menu no
+bindkey '^[[A' history-beginning-search-backward
+bindkey '^[[B' history-beginning-search-forward
+bindkey '^[OA' history-beginning-search-backward
+bindkey '^[OB' history-beginning-search-forward
+
+if (( $+commands[zoxide] )); then
+  eval "$(zoxide init zsh)"
+fi
+if (( $+commands[fnm] )); then
+  eval "$(fnm env --use-on-cd --shell zsh)"
+fi
+if (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
+fi
+
+if (( $+commands[eza] )); then
+  alias ls='eza'
+  alias la='eza -la'
+else
+  alias la='ls -la'
+fi
+alias update='source ~/.zshrc'
+alias python='python3'
+alias dir-sizes='du -hs *(D) | sort -hr'
+alias dir-size='du -sh .'
+alias gco='git checkout'
+alias gcd='git checkout dev'
+alias gcdd='git checkout develop'
+alias gcm='git checkout main'
+alias gcb='git checkout -b'
+
+if [[ -r /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+  source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
+if [[ -r /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+  typeset -gA ZSH_HIGHLIGHT_STYLES
+  ZSH_HIGHLIGHT_STYLES[path]=none
+  ZSH_HIGHLIGHT_STYLES[path_prefix]=none
+  source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
