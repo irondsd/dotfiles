@@ -14,9 +14,10 @@ quit-after-last-window-closed = true
 cursor-click-to-move = true
 
 # zsh-edit-select bindings
-# Forward macOS editing shortcuts to the Zsh command-line editor.
+# Forward editing shortcuts to the Zsh command-line editor. Keep Cmd+C for
+# Ghostty's clipboard action, including when connected over SSH.
 keybind = cmd+a=csi:97;9u
-keybind = cmd+c=csi:99;9u
+keybind = cmd+shift+c=csi:99;9u
 keybind = cmd+x=csi:120;9u
 keybind = cmd+z=csi:122;9u
 keybind = cmd+shift+z=csi:122;10u
