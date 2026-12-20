@@ -1,0 +1,14 @@
+http://docker.debian {
+	bind 192.168.1.100
+	reverse_proxy 192.168.1.100:9030
+}
+
+http://photomap.debian {
+	bind 192.168.1.100
+	reverse_proxy 127.0.0.1:4747
+}
+
+http://torrents.debian {
+	bind 192.168.1.100
+	reverse_proxy 127.0.0.1:9091
+}

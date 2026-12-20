@@ -67,3 +67,5 @@ The bootstrap links the Debian Zsh profile and the shared Starship config to thi
 If Debian finds one usable local OpenPGP signing key for the Git email, it uses that key. Otherwise it disables automatic signing in its local profile. Register the public key on GitHub for signature verification. You can rerun the bootstrap after generating a signing key or run it without `--packages` to update configuration on an existing server.
 
 Install [fnm](https://github.com/Schniz/fnm) and [Bun](https://bun.sh/docs/installation) separately for JavaScript projects. The Debian Zsh profile picks up tools in `~/.local/bin` and initializes fnm when installed.
+
+For the home server's reverse proxy and file shares, see the [Caddy and Samba setup](server/debian/README.md).
